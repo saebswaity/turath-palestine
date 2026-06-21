@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="تراث فلسطين - متجر إلكتروني لبيع المنتجات الفلسطينية التراثية الأصيلة. مطرزات، كوفية، خشب الزيتون، الصابون النابلسي والمزيد." />
+  <title>تراث فلسطين | Turath Palestine</title>
+  <link rel="icon" type="image/png" href="assets/images/brand-mark.png" />
+  <link rel="apple-touch-icon" href="assets/images/brand-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER / NAVBAR ===================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="تراث فلسطين - الصفحة الرئيسية">
+        <span class="brand-mark">
+          <img src="assets/images/brand-mark.png" alt="شعار تراث فلسطين" class="brand-mark-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">تراث فلسطين</span>
+          <span class="brand-sub">Turath Palestine</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link">الرئيسية</a></li>
+          <li><a href="#products" class="nav-link">المنتجات</a></li>
+          <li><a href="#about" class="nav-link">من نحن</a></li>
+          <li><a href="#cart" class="nav-link" onclick="openCart();return false;">السلة</a></li>
+          <li><a href="#checkout" class="nav-link">الدفع</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="currency-select" title="اختر العملة">
+          <label for="currency" class="visually-hidden">العملة</label>
+          <select id="currency" onchange="changeCurrency(this.value)">
+            <option value="USD">USD $</option>
+            <option value="ILS">ILS ₪</option>
+            <option value="JOD">JOD د.أ</option>
+          </select>
+        </div>
+
+        <button class="cart-btn" onclick="openCart()" aria-label="فتح السلة">
+          <span class="cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h2.5l2.2 12.2a1.8 1.8 0 0 0 1.8 1.5h8.4a1.8 1.8 0 0 0 1.8-1.4L21 7H6"/></svg>
+          </span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-overlay" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">حرفية فلسطينية أصيلة</span>
+        <h1 class="hero-title">منتجات فلسطينية تراثية تصل إلى باب بيتك</h1>
+        <p class="hero-subtitle">
+          اكتشف مجموعة مختارة من المطرزات، الكوفية، خشب الزيتون، الصابون النابلسي، والمنتجات الفلسطينية الأصيلة.
+        </p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">تسوق الآن</a>
+          <a href="#products" class="btn btn-outline">استكشف المنتجات</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><span class="trust-dot"></span> منتجات أصلية 100%</div>
+          <div class="trust-item"><span class="trust-dot"></span> دعم الحرفيين المحليين</div>
+          <div class="trust-item"><span class="trust-dot"></span> دفع آمن</div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card hero-card-1">
+          <img src="assets/images/cat-tatreez.jpg" alt="تطريز فلسطيني يدوي" class="hero-card-img" loading="lazy" />
+          <span class="hero-card-label">تطريز فلسطيني</span>
+        </div>
+        <div class="hero-card hero-card-2">
+          <img src="assets/images/cat-keffiyeh.jpg" alt="كوفية فلسطينية" class="hero-card-img" loading="lazy" />
+          <span class="hero-card-label">الكوفية</span>
+        </div>
+        <div class="hero-card hero-card-3">
+          <img src="assets/images/cat-olivewood.jpg" alt="خشب الزيتون" class="hero-card-img" loading="lazy" />
+          <span class="hero-card-label">خشب الزيتون</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORIES SECTION ===================== -->
+  <section class="section categories-section" id="categories">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">تصفح حسب الفئة</span>
+        <h2 class="section-title">الفئات التراثية</h2>
+        <p class="section-desc">اختر الفئة التي تناسبك لتصف المنتجات المختارة بعناية.</p>
+      </div>
+      <div class="categories-grid" id="categoriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== PRODUCTS SECTION ===================== -->
+  <section class="section products-section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">منتجاتنا المختارة</span>
+        <h2 class="section-title">متجر التراث الفلسطيني</h2>
+        <p class="section-desc">قطع يدوية أصيلة تجمع بين الأصالة والجودة.</p>
+      </div>
+
+      <div class="products-toolbar">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="ابحث عن منتج..." aria-label="بحث عن منتج" oninput="handleSearch(this.value)" />
+          <span class="search-icon" aria-hidden="true">⌕</span>
+        </div>
+        <div class="filter-chips" id="filterChips"></div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="empty-products" id="emptyProducts" hidden>
+        <p>لا توجد منتجات مطابقة لبحثك.</p>
+      </div>
+
+      <p class="currency-note">الأسعار المعروضة تقريبية وقد تختلف حسب بوابة الدفع وسعر الصرف المعتمد.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT SECTION ===================== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-text">
+          <span class="section-eyebrow">من نحن</span>
+          <h2 class="section-title">تراث فلسطين</h2>
+          <p class="about-desc">
+            تراث فلسطين هو متجر إلكتروني يهدف إلى إبراز جمال المنتجات الفلسطينية التراثية ودعم الحرفيين المحليين من خلال تجربة تسوق عصرية وآمنة وسهلة الاستخدام.
+          </p>
+        </div>
+        <div class="about-features">
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">❖</span>
+            <h3>منتجات أصلية</h3>
+            <p>قطع تراثية حقيقية مصنوعة بأيادٍ فلسطينية ماهرة.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✿</span>
+            <h3>دعم الحرفيين المحليين</h3>
+            <p>نساهم في دعم الصناع والحرفيين الفلسطينيين بشكل مباشر.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🎁</span>
+            <h3>تغليف مناسب للهدايا</h3>
+            <p>تغليف أنيق يليق بالمنتجات التراثية وبمناسباتكم المميزة.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🛡</span>
+            <h3>تجهيز للدفع الإلكتروني الآمن</h3>
+            <p>منصة جاهزة للربط مع بوابات الدفع الإلكتروني الموثوقة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CHECKOUT SECTION ===================== -->
+  <section class="section checkout-section" id="checkout">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">إتمام الطلب</span>
+        <h2 class="section-title">معلومات التوصيل والدفع</h2>
+        <p class="section-desc">أدخل معلوماتك لإتمام الطلب بكل سهولة وأمان.</p>
+      </div>
+
+      <div class="checkout-wrap">
+        <form class="checkout-form" id="checkoutForm" novalidate onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">الاسم الكامل <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" autocomplete="name" />
+              <span class="error-msg" id="err_fullName"></span>
+            </div>
+            <div class="form-group">
+              <label for="phone">رقم الهاتف <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="07XXXXXXXX" />
+              <span class="error-msg" id="err_phone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">البريد الإلكتروني <span class="req">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" placeholder="example@email.com" dir="ltr" />
+              <span class="error-msg" id="err_email"></span>
+            </div>
+            <div class="form-group">
+              <label for="city">المدينة <span class="req">*</span></label>
+              <input type="text" id="city" name="city" autocomplete="address-level2" />
+              <span class="error-msg" id="err_city"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">العنوان الكامل <span class="req">*</span></label>
+            <input type="text" id="address" name="address" autocomplete="street-address" />
+            <span class="error-msg" id="err_address"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">ملاحظات إضافية</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="أي تفاصيل إضافية حول طلبك (اختياري)"></textarea>
+          </div>
+
+          <div class="secure-note">
+            <span class="shield" aria-hidden="true">🔒</span>
+            <span>لا نطلب بيانات البطاقة البنكية داخل هذا الموقع. سيتم الدفع عبر بوابة دفع آمنة.</span>
+          </div>
+        </form>
+
+        <aside class="order-summary" id="orderSummary" aria-label="ملخص الطلب">
+          <h3 class="summary-title">ملخص الطلب</h3>
+          <div class="summary-items" id="summaryItems"></div>
+          <div class="summary-totals">
+            <div class="summary-line"><span>المجموع الفرعي</span><span id="summarySubtotal">0</span></div>
+            <div class="summary-line"><span>رسوم التوصيل</span><span id="summaryDelivery">0</span></div>
+            <div class="summary-line summary-total"><span>الإجمالي</span><span id="summaryTotal">0</span></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="handleCheckout()">الدفع الآمن الآن</button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col footer-brand-col">
+        <img src="assets/images/brand-mark.png" alt="شعار تراث فلسطين" class="footer-brand-mark" />
+        <span class="brand-name">تراث فلسطين</span>
+        <span class="brand-sub">Turath Palestine</span>
+        <p>منتجات فلسطينية تراثية أصيلة تصل إلى باب بيتك.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#home">الرئيسية</a></li>
+          <li><a href="#products">المنتجات</a></li>
+          <li><a href="#about">من نحن</a></li>
+          <li><a href="#checkout">الدفع</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>تواصل معنا</h4>
+        <ul class="footer-contact">
+          <li>البريد الإلكتروني: <a href="mailto:info@turathpalestine.com">info@turathpalestine.com</a></li>
+          <li>الهاتف: +970 000 000 000</li>
+          <li>فلسطين</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>روابط قانونية</h4>
+        <ul>
+          <li><a href="#" onclick="showInfo('سياسة الخصوصية','سيتم نشر سياسة الخصوصية قريبًا.');return false;">سياسة الخصوصية</a></li>
+          <li><a href="#" onclick="showInfo('شروط الاستخدام','سيتم نشر شروط الاستخدام قريبًا.');return false;">شروط الاستخدام</a></li>
+          <li><a href="#" onclick="showInfo('تواصل معنا','يمكنك التواصل معنا عبر info@turathpalestine.com');return false;">تواصل معنا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <div>جميع الحقوق محفوظة © تراث فلسطين</div>
+        <a class="footer-credits" href="CREDITS.md">حقوق الصور محفوظة حسب التراخيص المذكورة في ملف CREDITS.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== CART DRAWER ===================== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true">
+    <div class="cart-header">
+      <h3>السلة</h3>
+      <button class="cart-close" onclick="closeCart()" aria-label="إغلاق السلة">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-line"><span>المجموع الفرعي</span><span id="cartSubtotal">0</span></div>
+      <div class="cart-line"><span>رسوم التوصيل</span><span id="cartDelivery">0</span></div>
+      <div class="cart-line cart-total"><span>الإجمالي</span><span id="cartTotal">0</span></div>
+      <button class="btn btn-primary btn-block" onclick="goToCheckout()">متابعة الدفع</button>
+      <button class="btn btn-ghost btn-block" onclick="clearCart()">إفراغ السلة</button>
+    </div>
+  </aside>
+
+  <!-- ===================== MODAL ===================== -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeModal()" aria-label="إغلاق">&times;</button>
+      <div class="modal-icon" id="modalIcon" aria-hidden="true">🔒</div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
